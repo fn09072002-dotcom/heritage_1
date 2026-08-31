@@ -3,13 +3,12 @@
     "description": "gestion de commandes et utilisateurs",
     "autoload": {
         "psr-4": {
-            "Heritage\\Fatou\\": "src/",
             "App\\": "src/",
-            "App\\Model\\": "src/Repository/",
+            "App\\Entity\\": "src/Entity/",
+            "App\\Repository\\": "src/Repository/",
             "App\\Core\\": "src/Core/",
             "App\\Http\\": "src/Controller/",
-            "App\\Service\\": "src/Service/",
-            "App\\Entity\\": "src/Entity/"
+            "App\\Service\\": "src/Service/"
         }
     },
     "authors": [
