@@ -2,12 +2,19 @@
 
 require __DIR__ . '/vendor/autoload.php';
 
-use App\Entity\Commande;
+use App\Dto\CommandeDTO;
 use App\Repository\CommandeRepository;
+use App\Service\CommandeService;
 
-$commande = new Commande(230000.99, false);
+$panier = [
+    ['prix' => 5000, 'quantite' => 2],
+    ['prix' => 1500, 'quantite' => 1],
+];
 
-$repository = new CommandeRepository();
-$id = $repository->save($commande);
+$dto = new CommandeDTO($panier, 'PROMO10');
 
-echo "Commande insérée avec l'id : " . $id . PHP_EOL;
+$service = new CommandeService(new CommandeRepository());
+$commande = $service->creerCommande($dto);
+
+echo "Prix final : " . $commande->getPrixFinal() . PHP_EOL;
+echo "Réduction appliquée : " . ($commande->isReductionAppliquee() ? 'oui' : 'non') . PHP_EOL;
