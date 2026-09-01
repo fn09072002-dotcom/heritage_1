@@ -1,20 +1,22 @@
 <?php
 
+if (PHP_SAPI === 'cli-server') {
+    $chemin = urldecode(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH));
+    $fichier = __DIR__ . $chemin;
+
+    if ($chemin !== '/' && is_file($fichier)) {
+        return false;
+    }
+}
+
 require __DIR__ . '/vendor/autoload.php';
 
-use App\Dto\CommandeDTO;
-use App\Repository\CommandeRepository;
-use App\Service\CommandeService;
+use App\Http\CommandeController;
 
-$panier = [
-    ['prix' => 5000, 'quantite' => 2],
-    ['prix' => 1500, 'quantite' => 1],
-];
-
-$dto = new CommandeDTO($panier, 'PROMO10');
-
-$service = new CommandeService(new CommandeRepository());
-$commande = $service->creerCommande($dto);
-
-echo "Prix final : " . $commande->getPrixFinal() . PHP_EOL;
-echo "Réduction appliquée : " . ($commande->isReductionAppliquee() ? 'oui' : 'non') . PHP_EOL;
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $controller = new CommandeController();
+    echo nl2br(htmlspecialchars($controller->enregistrer($_POST)));
+} else {
+    header('Location: public/formulaire.php');
+    exit;
+}
